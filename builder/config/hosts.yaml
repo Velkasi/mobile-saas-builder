@@ -1,0 +1,34 @@
+# ============================================================
+# Mobile SaaS Builder — Configuration des hôtes
+# Définit quels agents tournent sur quelles machines
+# ============================================================
+
+laptop:
+  # Agents qui tournent en local sur le laptop (purs appels API)
+  agents:
+    - planning
+    - architecture
+    - review
+
+server:
+  # Agents qui tournent sur le PC distant via SSH
+  agents:
+    - code_gen
+    - backend
+    - cicd
+    - test
+
+  ssh:
+    host: "192.168.1.XX"       # ← Remplacer par l'IP du PC
+    user: "ton-user"           # ← Remplacer par ton username
+    port: 22
+    key_path: "~/.ssh/id_rsa"  # ← Clé SSH (ou laisser vide pour mot de passe)
+    # Pour générer une clé : ssh-keygen -t ed25519 -C "builder"
+    # Pour copier la clé  : ssh-copy-id user@192.168.1.XX
+
+  # Chemins sur le serveur distant
+  paths:
+    workspace: "~/builder-workspace"       # Workspace projet
+    builder_code: "~/mobile-saas-builder"  # Code du builder (copie Git)
+    python: "python3"                      # Interpréteur Python sur le serveur
+    venv: "~/mobile-saas-builder/.venv/bin/python3"

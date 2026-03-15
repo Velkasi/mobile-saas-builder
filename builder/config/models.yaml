@@ -1,0 +1,25 @@
+# ============================================================
+# Mobile SaaS Builder — Configuration des modèles
+# ============================================================
+
+api:
+  provider: anthropic
+  planning_model: claude-opus-4
+  architecture_model: claude-sonnet-4
+  review_model: claude-sonnet-4
+
+claude_code:
+  # Modèle passé à la CLI `claude` pour les agents Code Gen et Backend
+  model: claude-sonnet-4-5
+  max_turns: 10
+  timeout_seconds: 600
+  retry_attempts: 3
+  flags:
+    - "--print"
+    - "--output-format"
+    - "json"
+
+generation:
+  # Température pour les agents via API directe
+  temperature: 0.3
+  max_tokens: 4096
